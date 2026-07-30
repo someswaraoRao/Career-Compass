@@ -42,7 +42,7 @@ class Config:
     DB_HOST: str = os.environ.get("CAREER_COMPASS_DB_HOST", "localhost")
     DB_PORT: int = int(os.environ.get("CAREER_COMPASS_DB_PORT", "3306"))
     DB_USER: str = os.environ.get("CAREER_COMPASS_DB_USER", "root")
-    DB_PASSWORD: str = os.environ.get("CAREER_COMPASS_DB_PASSWORD", "")
+    DB_PASSWORD: str = os.environ.get("CAREER_COMPASS_DB_PASSWORD", "admin")
     DB_NAME: str = os.environ.get("CAREER_COMPASS_DB_NAME", "career_compass")
 
     LEARNING_RESOURCES_PATH: str = os.path.join(RESOURCES_DIR, "learning_resources.json")
