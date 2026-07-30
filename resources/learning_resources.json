@@ -1,0 +1,436 @@
+{
+  "Python": {
+    "books": ["Automate the Boring Stuff with Python", "Python Crash Course"],
+    "official_documentation": "https://docs.python.org/3/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=python+full+course",
+    "free_course": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+    "practice_website": "https://leetcode.com/"
+  },
+  "OOP": {
+    "books": ["Head First Design Patterns"],
+    "official_documentation": "https://docs.python.org/3/tutorial/classes.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=oop+python+tutorial",
+    "free_course": "https://www.coursera.org/learn/object-oriented-design",
+    "practice_website": "https://www.hackerrank.com/domains/tutorials/10-days-of-statistics"
+  },
+  "SQL": {
+    "books": ["SQL for Data Analysis", "Learning SQL"],
+    "official_documentation": "https://www.sqlite.org/docs.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=sql+full+course",
+    "free_course": "https://www.khanacademy.org/computing/computer-programming/sql",
+    "practice_website": "https://www.hackerrank.com/domains/sql"
+  },
+  "Git": {
+    "books": ["Pro Git"],
+    "official_documentation": "https://git-scm.com/doc",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=git+and+github+tutorial",
+    "free_course": "https://www.freecodecamp.org/news/git-and-github-for-beginners/",
+    "practice_website": "https://learngitbranching.js.org/"
+  },
+  "REST APIs": {
+    "books": ["RESTful Web APIs"],
+    "official_documentation": "https://restfulapi.net/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=rest+api+tutorial",
+    "free_course": "https://www.udemy.com/topic/rest-api/",
+    "practice_website": "https://reqres.in/"
+  },
+  "Machine Learning": {
+    "books": ["Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow"],
+    "official_documentation": "https://scikit-learn.org/stable/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=machine+learning+course",
+    "free_course": "https://www.coursera.org/learn/machine-learning",
+    "practice_website": "https://www.kaggle.com/"
+  },
+  "Deep Learning": {
+    "books": ["Deep Learning by Ian Goodfellow"],
+    "official_documentation": "https://www.tensorflow.org/learn",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=deep+learning+course",
+    "free_course": "https://www.deeplearning.ai/",
+    "practice_website": "https://www.kaggle.com/"
+  },
+  "Statistics": {
+    "books": ["Practical Statistics for Data Scientists"],
+    "official_documentation": "https://www.khanacademy.org/math/statistics-probability",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=statistics+for+data+science",
+    "free_course": "https://www.khanacademy.org/math/statistics-probability",
+    "practice_website": "https://www.hackerrank.com/domains/tutorials/10-days-of-statistics"
+  },
+  "Data Visualization": {
+    "books": ["Storytelling with Data"],
+    "official_documentation": "https://matplotlib.org/stable/index.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=data+visualization+python",
+    "free_course": "https://www.coursera.org/learn/python-for-data-visualization",
+    "practice_website": "https://www.kaggle.com/learn/data-visualization"
+  },
+  "Excel": {
+    "books": ["Excel Bible"],
+    "official_documentation": "https://support.microsoft.com/en-us/excel",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=excel+full+course",
+    "free_course": "https://www.coursera.org/learn/excel-essentials",
+    "practice_website": "https://excel-practice-online.com/"
+  },
+  "HTML": {
+    "books": ["HTML and CSS by Jon Duckett"],
+    "official_documentation": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=html+full+course",
+    "free_course": "https://www.freecodecamp.org/learn/responsive-web-design/",
+    "practice_website": "https://www.w3schools.com/html/exercises.asp"
+  },
+  "CSS": {
+    "books": ["CSS Secrets"],
+    "official_documentation": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=css+full+course",
+    "free_course": "https://www.freecodecamp.org/learn/responsive-web-design/",
+    "practice_website": "https://flexboxfroggy.com/"
+  },
+  "JavaScript": {
+    "books": ["Eloquent JavaScript", "You Don't Know JS"],
+    "official_documentation": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=javascript+full+course",
+    "free_course": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/",
+    "practice_website": "https://www.codewars.com/"
+  },
+  "React": {
+    "books": ["Road to React"],
+    "official_documentation": "https://react.dev/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=react+full+course",
+    "free_course": "https://www.freecodecamp.org/learn/front-end-development-libraries/",
+    "practice_website": "https://www.frontendmentor.io/"
+  },
+  "Node.js": {
+    "books": ["Node.js Design Patterns"],
+    "official_documentation": "https://nodejs.org/en/docs/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=nodejs+full+course",
+    "free_course": "https://www.freecodecamp.org/learn/back-end-development-and-apis/",
+    "practice_website": "https://www.hackerrank.com/domains/tutorials/10-days-of-javascript"
+  },
+  "Linux": {
+    "books": ["The Linux Command Line"],
+    "official_documentation": "https://www.kernel.org/doc/html/latest/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=linux+full+course",
+    "free_course": "https://www.edx.org/learn/linux",
+    "practice_website": "https://overthewire.org/wargames/bandit/"
+  },
+  "Docker": {
+    "books": ["Docker Deep Dive"],
+    "official_documentation": "https://docs.docker.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=docker+full+course",
+    "free_course": "https://www.docker.com/101-tutorial/",
+    "practice_website": "https://www.katacoda.com/courses/docker"
+  },
+  "AWS": {
+    "books": ["AWS Certified Solutions Architect Study Guide"],
+    "official_documentation": "https://docs.aws.amazon.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=aws+full+course",
+    "free_course": "https://aws.amazon.com/training/digital/",
+    "practice_website": "https://aws.amazon.com/free/"
+  },
+  "Azure": {
+    "books": ["Exam Ref AZ-900"],
+    "official_documentation": "https://learn.microsoft.com/en-us/azure/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=azure+full+course",
+    "free_course": "https://learn.microsoft.com/en-us/training/azure/",
+    "practice_website": "https://azure.microsoft.com/en-us/free/"
+  },
+  "Networking": {
+    "books": ["Computer Networking: A Top-Down Approach"],
+    "official_documentation": "https://www.cisco.com/c/en/us/support/docs/ip/general-networking.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=networking+full+course",
+    "free_course": "https://www.coursera.org/learn/computer-networking",
+    "practice_website": "https://www.practicalnetworking.net/"
+  },
+  "Security": {
+    "books": ["The Web Application Hacker's Handbook"],
+    "official_documentation": "https://owasp.org/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=cybersecurity+full+course",
+    "free_course": "https://www.cybrary.it/",
+    "practice_website": "https://tryhackme.com/"
+  },
+  "Ethical Hacking": {
+    "books": ["Penetration Testing by Georgia Weidman"],
+    "official_documentation": "https://owasp.org/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=ethical+hacking+full+course",
+    "free_course": "https://www.cybrary.it/",
+    "practice_website": "https://tryhackme.com/"
+  },
+  "Database Design": {
+    "books": ["Database Design for Mere Mortals"],
+    "official_documentation": "https://www.sqlite.org/lang.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=database+design+course",
+    "free_course": "https://www.coursera.org/learn/database-design",
+    "practice_website": "https://www.db-fiddle.com/"
+  },
+  "Java": {
+    "books": ["Effective Java"],
+    "official_documentation": "https://docs.oracle.com/en/java/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=java+full+course",
+    "free_course": "https://www.codecademy.com/learn/learn-java",
+    "practice_website": "https://leetcode.com/"
+  },
+  "Kotlin": {
+    "books": ["Kotlin in Action"],
+    "official_documentation": "https://kotlinlang.org/docs/home.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=kotlin+full+course",
+    "free_course": "https://developer.android.com/courses/kotlin-bootcamp/overview",
+    "practice_website": "https://play.kotlinlang.org/"
+  },
+  "Flutter": {
+    "books": ["Flutter in Action"],
+    "official_documentation": "https://docs.flutter.dev/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=flutter+full+course",
+    "free_course": "https://flutter.dev/learn",
+    "practice_website": "https://flutter.dev/docs/cookbook"
+  },
+  "Figma": {
+    "books": ["Figma for UI/UX Design"],
+    "official_documentation": "https://help.figma.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=figma+full+course",
+    "free_course": "https://www.coursera.org/learn/figma",
+    "practice_website": "https://www.figma.com/community"
+  },
+  "Wireframing": {
+    "books": ["Sketching User Experiences"],
+    "official_documentation": "https://www.nngroup.com/articles/wireframing/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=wireframing+tutorial",
+    "free_course": "https://www.coursera.org/learn/uva-darden-design-thinking-innovation",
+    "practice_website": "https://www.figma.com/community"
+  },
+  "UI Design": {
+    "books": ["Refactoring UI"],
+    "official_documentation": "https://m3.material.io/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=ui+design+course",
+    "free_course": "https://www.coursera.org/professional-certificates/google-ux-design",
+    "practice_website": "https://www.dailyui.co/"
+  },
+  "User Research": {
+    "books": ["Just Enough Research"],
+    "official_documentation": "https://www.nngroup.com/topic/research-methods/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=user+research+tutorial",
+    "free_course": "https://www.coursera.org/learn/user-research",
+    "practice_website": "https://www.nngroup.com/"
+  },
+  "Communication": {
+    "books": ["Crucial Conversations"],
+    "official_documentation": "https://www.mindtools.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=communication+skills+course",
+    "free_course": "https://www.coursera.org/learn/wharton-communication-skills",
+    "practice_website": "https://www.toastmasters.org/"
+  },
+  "Business Analysis": {
+    "books": ["Business Analysis for Practitioners"],
+    "official_documentation": "https://www.iiba.org/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=business+analysis+course",
+    "free_course": "https://www.coursera.org/professional-certificates/business-analysis",
+    "practice_website": "https://www.iiba.org/business-analysis-resources/"
+  },
+  "Agile": {
+    "books": ["Scrum: The Art of Doing Twice the Work in Half the Time"],
+    "official_documentation": "https://www.scrum.org/resources",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=agile+scrum+course",
+    "free_course": "https://www.coursera.org/learn/agile-meets-design-thinking",
+    "practice_website": "https://www.scrum.org/"
+  },
+  "Data Analysis": {
+    "books": ["Python for Data Analysis by Wes McKinney"],
+    "official_documentation": "https://pandas.pydata.org/docs/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=data+analysis+course",
+    "free_course": "https://www.coursera.org/professional-certificates/google-data-analytics",
+    "practice_website": "https://www.kaggle.com/"
+  },
+  "Routing & Switching": {
+    "books": ["CCNA Routing and Switching Study Guide"],
+    "official_documentation": "https://www.cisco.com/c/en/us/support/docs/ip/general-networking.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=routing+and+switching+course",
+    "free_course": "https://www.netacad.com/",
+    "practice_website": "https://www.gns3.com/"
+  },
+  "Manual Testing": {
+    "books": ["Software Testing by Ron Patton"],
+    "official_documentation": "https://www.softwaretestinghelp.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=manual+testing+course",
+    "free_course": "https://www.udemy.com/topic/manual-testing/",
+    "practice_website": "https://www.guru99.com/software-testing.html"
+  },
+  "Automation Testing": {
+    "books": ["Selenium WebDriver Practical Guide"],
+    "official_documentation": "https://www.selenium.dev/documentation/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=selenium+automation+testing+course",
+    "free_course": "https://www.udemy.com/topic/selenium-webdriver/",
+    "practice_website": "https://www.selenium.dev/"
+  },
+  "Selenium": {
+    "books": ["Selenium WebDriver Practical Guide"],
+    "official_documentation": "https://www.selenium.dev/documentation/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=selenium+tutorial",
+    "free_course": "https://www.udemy.com/topic/selenium-webdriver/",
+    "practice_website": "https://www.selenium.dev/"
+  },
+  "Research": {
+    "books": ["The Craft of Research"],
+    "official_documentation": "https://scholar.google.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=research+methodology+course",
+    "free_course": "https://www.coursera.org/learn/research-methods",
+    "practice_website": "https://arxiv.org/"
+  },
+  "Mathematics": {
+    "books": ["Mathematics for Machine Learning"],
+    "official_documentation": "https://www.khanacademy.org/math",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=mathematics+for+ml",
+    "free_course": "https://www.khanacademy.org/math",
+    "practice_website": "https://brilliant.org/"
+  },
+  "C#": {
+    "books": ["C# in Depth"],
+    "official_documentation": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=c+sharp+full+course",
+    "free_course": "https://dotnet.microsoft.com/en-us/learn",
+    "practice_website": "https://leetcode.com/"
+  },
+  "Unity": {
+    "books": ["Unity in Action"],
+    "official_documentation": "https://docs.unity3d.com/Manual/index.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=unity+game+development+course",
+    "free_course": "https://learn.unity.com/",
+    "practice_website": "https://learn.unity.com/"
+  },
+  "Game Design": {
+    "books": ["The Art of Game Design"],
+    "official_documentation": "https://www.gamedeveloper.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=game+design+course",
+    "free_course": "https://www.coursera.org/specializations/game-design",
+    "practice_website": "https://itch.io/"
+  },
+  "Writing": {
+    "books": ["On Writing Well"],
+    "official_documentation": "https://developers.google.com/tech-writing",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=technical+writing+course",
+    "free_course": "https://developers.google.com/tech-writing",
+    "practice_website": "https://www.grammarly.com/"
+  },
+  "Technical Documentation": {
+    "books": ["Docs for Developers"],
+    "official_documentation": "https://developers.google.com/tech-writing",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=technical+documentation+course",
+    "free_course": "https://developers.google.com/tech-writing",
+    "practice_website": "https://www.writethedocs.org/"
+  },
+  "Troubleshooting": {
+    "books": ["The Practice of System and Network Administration"],
+    "official_documentation": "https://learn.microsoft.com/en-us/troubleshoot/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=it+troubleshooting+course",
+    "free_course": "https://www.coursera.org/professional-certificates/google-it-support",
+    "practice_website": "https://www.comptia.org/"
+  },
+  "Windows/Linux": {
+    "books": ["The Linux Command Line"],
+    "official_documentation": "https://learn.microsoft.com/en-us/windows-server/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=windows+and+linux+administration",
+    "free_course": "https://www.coursera.org/professional-certificates/google-it-support",
+    "practice_website": "https://overthewire.org/wargames/bandit/"
+  },
+  "Solidity": {
+    "books": ["Mastering Ethereum"],
+    "official_documentation": "https://docs.soliditylang.org/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=solidity+full+course",
+    "free_course": "https://cryptozombies.io/",
+    "practice_website": "https://cryptozombies.io/"
+  },
+  "Cryptography": {
+    "books": ["Serious Cryptography"],
+    "official_documentation": "https://cryptobook.nakov.com/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=cryptography+full+course",
+    "free_course": "https://www.coursera.org/learn/crypto",
+    "practice_website": "https://cryptopals.com/"
+  },
+  "Blockchain": {
+    "books": ["Mastering Bitcoin"],
+    "official_documentation": "https://ethereum.org/en/developers/docs/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=blockchain+full+course",
+    "free_course": "https://www.coursera.org/learn/blockchain-basics",
+    "practice_website": "https://cryptozombies.io/"
+  },
+  "C": {
+    "books": ["The C Programming Language by K&R"],
+    "official_documentation": "https://en.cppreference.com/w/c",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=c+programming+full+course",
+    "free_course": "https://www.freecodecamp.org/news/tag/c/",
+    "practice_website": "https://leetcode.com/"
+  },
+  "C++": {
+    "books": ["The C++ Programming Language by Bjarne Stroustrup"],
+    "official_documentation": "https://en.cppreference.com/w/cpp",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=c%2B%2B+full+course",
+    "free_course": "https://www.freecodecamp.org/news/tag/cpp/",
+    "practice_website": "https://leetcode.com/"
+  },
+  "Microcontrollers": {
+    "books": ["Making Embedded Systems"],
+    "official_documentation": "https://www.arduino.cc/reference/en/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=microcontrollers+tutorial",
+    "free_course": "https://www.coursera.org/learn/microcontroller-embedded-systems",
+    "practice_website": "https://www.arduino.cc/"
+  },
+  "Embedded Systems": {
+    "books": ["Making Embedded Systems"],
+    "official_documentation": "https://www.freertos.org/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=embedded+systems+course",
+    "free_course": "https://www.coursera.org/specializations/introduction-embedded-systems",
+    "practice_website": "https://www.arduino.cc/"
+  },
+  "Debugging": {
+    "books": ["Why Programs Fail"],
+    "official_documentation": "https://docs.python.org/3/library/pdb.html",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=debugging+techniques",
+    "free_course": "https://www.udemy.com/topic/debugging/",
+    "practice_website": "https://leetcode.com/"
+  },
+  "SEO": {
+    "books": ["The Art of SEO"],
+    "official_documentation": "https://developers.google.com/search/docs",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=seo+full+course",
+    "free_course": "https://moz.com/beginners-guide-to-seo",
+    "practice_website": "https://search.google.com/search-console/about"
+  },
+  "Content Marketing": {
+    "books": ["Content Inc."],
+    "official_documentation": "https://blog.hubspot.com/marketing/content-marketing",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=content+marketing+course",
+    "free_course": "https://academy.hubspot.com/courses/content-marketing",
+    "practice_website": "https://academy.hubspot.com/"
+  },
+  "Analytics": {
+    "books": ["Lean Analytics"],
+    "official_documentation": "https://support.google.com/analytics/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=google+analytics+course",
+    "free_course": "https://skillshop.withgoogle.com/",
+    "practice_website": "https://analytics.google.com/analytics/academy/"
+  },
+  "Social Media": {
+    "books": ["Jab, Jab, Jab, Right Hook"],
+    "official_documentation": "https://www.facebook.com/business/help",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=social+media+marketing+course",
+    "free_course": "https://www.coursera.org/learn/social-media-marketing",
+    "practice_website": "https://blueprint.facebook.com/"
+  },
+  "Backup & Recovery": {
+    "books": ["Data Protection: Ensuring Data Availability"],
+    "official_documentation": "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=database+backup+and+recovery",
+    "free_course": "https://www.udemy.com/topic/database-backup/",
+    "practice_website": "https://www.sqlite.org/backup.html"
+  },
+  "CI/CD": {
+    "books": ["Continuous Delivery by Jez Humble"],
+    "official_documentation": "https://docs.github.com/en/actions",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=ci+cd+pipeline+course",
+    "free_course": "https://www.udemy.com/topic/continuous-integration/",
+    "practice_website": "https://github.com/features/actions"
+  },
+  "_default": {
+    "books": ["Search for a recommended book on this specific skill."],
+    "official_documentation": "Search the official documentation website for this skill.",
+    "youtube_playlist": "https://www.youtube.com/results?search_query=learn",
+    "free_course": "https://www.coursera.org/",
+    "practice_website": "https://www.google.com/"
+  }
+}

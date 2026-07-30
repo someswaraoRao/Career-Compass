@@ -1,0 +1,25 @@
+name,category,description,education_required,experience_required,required_skills,preferred_interests,average_salary,difficulty,future_demand
+Python Developer,Software Development,"Builds backend applications, scripts and services using Python.",Bachelor,0,Python|OOP|SQL|Git|REST APIs,Coding|Problem Solving|Automation,650000,Medium,High
+Data Scientist,Data & Analytics,Analyses data to extract insights and build predictive models.,Bachelor,1,Python|Statistics|Machine Learning|SQL|Data Visualization,Mathematics|Research|Data,1200000,High,High
+Data Analyst,Data & Analytics,Interprets data to help organisations make decisions.,Bachelor,0,Excel|SQL|Python|Data Visualization|Statistics,Data|Business|Research,600000,Medium,High
+Machine Learning Engineer,Data & Analytics,Designs and deploys machine learning systems at scale.,Bachelor,1,Python|Machine Learning|Deep Learning|SQL|Docker,Mathematics|AI|Research,1500000,High,High
+Frontend Developer,Software Development,Builds user interfaces for web applications.,Bachelor,0,HTML|CSS|JavaScript|React|Git,Design|Coding|UI/UX,550000,Medium,High
+Backend Developer,Software Development,Builds and maintains server-side application logic and APIs.,Bachelor,0,Python|SQL|REST APIs|Git|Docker,Coding|Problem Solving|System Design,700000,Medium,High
+Full Stack Developer,Software Development,Works across both frontend and backend of applications.,Bachelor,1,JavaScript|React|Node.js|SQL|Git,Coding|Design|Problem Solving,900000,High,High
+DevOps Engineer,Infrastructure,Automates and manages deployment pipelines and infrastructure.,Bachelor,1,Linux|Docker|AWS|CI/CD|Git,Automation|System Design|Infrastructure,1100000,High,High
+Cloud Engineer,Infrastructure,Designs and manages cloud infrastructure and services.,Bachelor,1,AWS|Azure|Linux|Networking|Docker,Infrastructure|Automation|Security,1200000,High,High
+Cybersecurity Analyst,Security,Protects systems and networks from cyber threats.,Bachelor,1,Networking|Linux|Security|Python|Ethical Hacking,Security|Problem Solving|Research,1000000,High,High
+Database Administrator,Data & Analytics,Manages and maintains organisational databases.,Bachelor,1,SQL|Database Design|Linux|Backup & Recovery,Data|System Design|Organization,750000,Medium,Medium
+Mobile App Developer,Software Development,Builds applications for Android and iOS platforms.,Bachelor,0,Java|Kotlin|Flutter|Git|REST APIs,Coding|Design|Mobile,700000,Medium,High
+UI/UX Designer,Design,Designs user experiences and interfaces for products.,Bachelor,0,Figma|Wireframing|UI Design|User Research,Design|Creativity|Psychology,600000,Medium,High
+Business Analyst,Business,Bridges business needs with technical solutions.,Bachelor,1,Excel|SQL|Communication|Business Analysis,Business|Communication|Data,700000,Medium,Medium
+Product Manager,Business,"Leads product strategy, roadmap and execution.",Bachelor,2,Communication|Business Analysis|Agile|Data Analysis,Business|Strategy|Leadership,1300000,High,High
+Network Engineer,Infrastructure,"Designs, implements and maintains computer networks.",Bachelor,1,Networking|Linux|Security|Routing & Switching,Infrastructure|Problem Solving|Security,800000,Medium,Medium
+QA / Test Engineer,Software Development,Tests software to ensure quality and detect defects.,Bachelor,0,Manual Testing|Automation Testing|Python|Selenium,Attention to Detail|Coding|Quality,550000,Medium,Medium
+AI Research Engineer,Data & Analytics,Researches and develops new artificial intelligence techniques.,Master,2,Python|Deep Learning|Mathematics|Research|Machine Learning,Research|AI|Mathematics,1800000,High,High
+Game Developer,Software Development,Designs and builds video games.,Bachelor,0,C#|Unity|Game Design|Mathematics|Git,Creativity|Design|Gaming,650000,High,Medium
+Technical Writer,Business,Creates clear documentation for technical products.,Bachelor,0,Communication|Writing|Technical Documentation|Research,Writing|Communication|Organization,500000,Low,Medium
+IT Support Specialist,Infrastructure,Provides technical support and troubleshooting for users.,Diploma,0,Networking|Troubleshooting|Communication|Windows/Linux,Problem Solving|Communication|Support,400000,Low,Medium
+Blockchain Developer,Software Development,Builds decentralized applications and smart contracts.,Bachelor,1,Solidity|Python|Cryptography|Blockchain|Git,Coding|Finance|Innovation,1400000,High,Medium
+Embedded Systems Engineer,Software Development,Develops software for embedded hardware devices.,Bachelor,1,C|C++|Microcontrollers|Embedded Systems|Debugging,Hardware|Coding|Problem Solving,900000,High,Medium
+Digital Marketing Specialist,Business,Plans and executes digital marketing campaigns.,Bachelor,0,SEO|Content Marketing|Analytics|Social Media,Marketing|Communication|Creativity,500000,Low,Medium

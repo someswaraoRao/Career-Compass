@@ -1,0 +1,22 @@
+Ananya Sharma
+ananya.sharma@example.com
+9876543210
+
+OBJECTIVE
+Aspiring Data Scientist looking to apply machine learning and statistics
+to solve real-world business problems.
+
+EDUCATION
+Bachelor of Technology (B.Tech), Computer Science
+Indian Institute of Technology, 2023
+
+EXPERIENCE
+2 years of experience as a Data Analyst Intern, working on SQL reporting
+pipelines and Python automation scripts.
+
+SKILLS
+Python, SQL, Machine Learning, Statistics, Data Visualization, Excel,
+Git, Communication, Research
+
+INTERESTS
+Data, Mathematics, Research, Problem Solving, AI

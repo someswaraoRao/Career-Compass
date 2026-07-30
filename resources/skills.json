@@ -1,0 +1,26 @@
+{
+  "skills": [
+    "Python", "Java", "C", "C++", "C#", "JavaScript", "TypeScript", "Kotlin", "Swift",
+    "Go", "Rust", "PHP", "Ruby", "R", "MATLAB", "Scala",
+    "HTML", "CSS", "React", "Angular", "Vue", "Node.js", "Django", "Flask",
+    "REST APIs", "GraphQL", "OOP",
+    "SQL", "MySQL", "PostgreSQL", "MongoDB", "SQLite", "Database Design", "NoSQL",
+    "Git", "Linux", "Windows/Linux", "Docker", "Kubernetes", "AWS", "Azure",
+    "Google Cloud", "CI/CD", "DevOps", "Networking", "Routing & Switching",
+    "Security", "Ethical Hacking", "Cryptography", "Backup & Recovery",
+    "Machine Learning", "Deep Learning", "Statistics", "Data Visualization",
+    "Data Analysis", "Data Science", "Pandas", "NumPy", "TensorFlow", "PyTorch",
+    "Excel", "Power BI", "Tableau", "Mathematics", "Research",
+    "Manual Testing", "Automation Testing", "Selenium", "Debugging", "Troubleshooting",
+    "Figma", "Wireframing", "UI Design", "UX Design", "User Research",
+    "Flutter", "Android", "iOS", "React Native", "Mobile Development",
+    "Business Analysis", "Agile", "Scrum", "Project Management",
+    "Communication", "Technical Documentation", "Writing",
+    "SEO", "Content Marketing", "Analytics", "Social Media", "Digital Marketing",
+    "Solidity", "Blockchain", "Embedded Systems", "Microcontrollers",
+    "Game Design", "Unity", "Unreal Engine",
+    "Leadership", "Teamwork", "Problem Solving", "Time Management",
+    "Cloud Computing", "Cybersecurity", "Penetration Testing",
+    "Natural Language Processing", "Computer Vision", "Big Data", "Hadoop", "Spark"
+  ]
+}
