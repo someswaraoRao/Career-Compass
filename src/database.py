@@ -28,10 +28,10 @@ import mysql.connector
 from mysql.connector import errorcode
 from mysql.connector.cursor import MySQLCursorDict
 
-from config import Config
-from models import User, Career
-from logger import LoggerManager
-from utils import split_pipe_list
+from src.config import Config
+from src.models import User, Career
+from src.logger import LoggerManager
+from src.utils import split_pipe_list
 
 
 class DatabaseError(Exception):

@@ -3,7 +3,7 @@
 import os
 import unittest
 
-from config import Config
+from src.config import Config
 
 
 class TestConfig(unittest.TestCase):

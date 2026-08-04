@@ -15,10 +15,10 @@ from __future__ import annotations
 import hashlib
 from typing import List, Optional, Tuple
 
-from database import DatabaseManager, DatabaseError
-from models import User
-from validator import ValidationManager
-from logger import LoggerManager
+from src.database import DatabaseManager, DatabaseError
+from src.models import User
+from src.validator import ValidationManager
+from src.logger import LoggerManager
 
 
 class AuthenticationError(Exception):

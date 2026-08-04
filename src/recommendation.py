@@ -17,10 +17,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List
 
-from config import Config
-from models import User, Career
-from utils import normalize_token
-from logger import LoggerManager
+from src.config import Config
+from src.models import User, Career
+from src.utils import normalize_token
+from src.logger import LoggerManager
 
 
 @dataclass

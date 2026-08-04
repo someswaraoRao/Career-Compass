@@ -26,16 +26,16 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from typing import Optional, List
 
-from config import Config
-from database import DatabaseManager, DatabaseError
-from auth import AuthenticationManager
-from recommendation import RecommendationEngine, RecommendationResult
-from roadmap import RoadmapGenerator
-from report import ReportGenerator
-from resume_parser import ResumeParser, ResumeParseError
-from validator import ValidationManager
-from models import Career
-from logger import LoggerManager
+from src.config import Config
+from src.database import DatabaseManager, DatabaseError
+from src.auth import AuthenticationManager
+from src.recommendation import RecommendationEngine, RecommendationResult
+from src.roadmap import RoadmapGenerator
+from src.report import ReportGenerator
+from src.resume_parser import ResumeParser, ResumeParseError
+from src.validator import ValidationManager
+from src.models import Career
+from src.logger import LoggerManager
 
 BG_COLOR = "#101820"
 ACCENT_COLOR = "#00A8E8"

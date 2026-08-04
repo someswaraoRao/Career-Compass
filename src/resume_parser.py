@@ -22,8 +22,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-from config import Config
-from utils import read_json, normalize_token
+from src.config import Config
+from src.utils import read_json, normalize_token
 
 
 class ResumeParseError(Exception):

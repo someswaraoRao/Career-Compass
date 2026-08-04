@@ -19,12 +19,12 @@ import os
 from datetime import datetime
 from typing import Dict, List, Optional
 
-from config import Config
-from models import User, Career
-from recommendation import RecommendationResult
-from roadmap import RoadmapGenerator
-from utils import write_json
-from logger import LoggerManager
+from src.config import Config
+from src.models import User, Career
+from src.recommendation import RecommendationResult
+from src.roadmap import RoadmapGenerator
+from src.utils import write_json
+from src.logger import LoggerManager
 
 
 class ReportGenerator:

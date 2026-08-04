@@ -15,15 +15,15 @@ from __future__ import annotations
 import sys
 import traceback
 
-from config import Config
-from logger import LoggerManager
+from src.config import Config
+from src.logger import LoggerManager
 
 
 def main() -> None:
     Config.ensure_directories()
     logger = LoggerManager()
     try:
-        from ui import launch_app
+        from src.ui import launch_app
         launch_app()
     except ImportError as exc:
         logger.critical(f"Missing dependency: {exc}")

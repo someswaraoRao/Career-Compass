@@ -20,10 +20,10 @@ import os
 from datetime import datetime
 from typing import Dict, List, Optional
 
-from config import Config
-from models import Career
-from utils import read_json
-from logger import LoggerManager
+from src.config import Config
+from src.models import Career
+from src.utils import read_json
+from src.logger import LoggerManager
 
 
 class RoadmapGenerator:

@@ -3,7 +3,7 @@
 import os
 import unittest
 
-from resume_parser import ResumeParser, ResumeParseError
+from src.resume_parser import ResumeParser, ResumeParseError
 
 SAMPLE_RESUME_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_resume.txt")
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Tuple
 
-from config import Config
+from src.config import Config
 
 
 class ValidationError(Exception):

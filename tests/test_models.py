@@ -2,7 +2,7 @@
 
 import unittest
 
-from models import User, Career
+from src.models import User, Career
 
 
 class TestUser(unittest.TestCase):
