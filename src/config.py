@@ -21,7 +21,7 @@ class Config:
     # ---------------------------------------------------------------
     # Base paths
     # ---------------------------------------------------------------
-    BASE_DIR: str = os.path.dirname(os.path.abspath(__file__))
+    BASE_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
     DATABASE_DIR: str = os.path.join(BASE_DIR, "database")
     ROADMAP_DIR: str = os.path.join(BASE_DIR, "roadmaps")
