@@ -13,7 +13,7 @@ async function post(path, body) {
   return data;
 }
 
-function Career({ match }) {
+function Career({ match, onChoose, selected, disabled }) {
   const tags = (label, skills) => h('div', { className: 'skills' },
     h('strong', null, label),
     skills.length ? skills.map(skill => h('span', { key: skill }, skill)) : h('span', null, 'None'));
@@ -22,6 +22,10 @@ function Career({ match }) {
       h('div', null, h('small', null, match.category), h('h3', null, match.career_name)),
       h('span', { className: 'score' }, match.compatibility + '% match')),
     h('p', null, match.description),
+    onChoose && h('button', {
+      type: 'button', className: 'choose-career', disabled: selected || disabled,
+      onClick: () => onChoose(match.career_name),
+    }, selected ? 'Current target' : 'Choose this career'),
     tags('Matched skills', match.matched_skills),
     tags('Skills to build', match.missing_skills),
     h('details', null, h('summary', null, 'Why this match?'),
@@ -38,14 +42,91 @@ function Career({ match }) {
         }))))));
 }
 
-function Explorer() {
+function LearningPlan({ plan, busy, onCheck }) {
+  const total = plan.stages.reduce((count, stage) => count + new Set(stage.topics).size, 0);
+  return h('section', { className: 'card learning-plan', 'aria-labelledby': 'learning-plan-title' },
+    h('h2', { id: 'learning-plan-title' }, 'Your learning plan'),
+    h('p', null, plan.career),
+    h('p', { role: 'status' }, plan.completed.length + ' of ' + total + ' topics completed'),
+    h('progress', { max: total, value: plan.completed.length, 'aria-label': 'Roadmap progress' }),
+    h('fieldset', { disabled: busy },
+      plan.stages.map(stage => h('section', { key: stage.stage_order },
+        h('h3', null, stage.stage_name),
+        [...new Set(stage.topics)].map(topic => h('label', { key: topic },
+          h('input', {
+            type: 'checkbox',
+            checked: plan.completed.some(([order, name]) => order === stage.stage_order && name === topic),
+            onChange: event => onCheck([stage.stage_order, topic], event.target.checked),
+          }), topic))))));
+}
+
+function Explorer({ user }) {
   const [profile, setProfile] = useState({ skills: '', interests: '', education: '', experience: 0, career_goal: '' });
   const [results, setResults] = useState(null);
+  const [plan, setPlan] = useState(null);
+  const [planBusy, setPlanBusy] = useState(false);
+  const [planError, setPlanError] = useState('');
+  const resultsHeading = React.useRef(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [busy, setBusy] = useState('');
+  const [busy, setBusy] = useState('Loading your saved profile…');
+
+  React.useEffect(() => {
+    let active = true;
+    async function restore() {
+      try {
+        const response = await fetch('/api/assessment');
+        if (!response.ok) throw new Error('Could not load your saved profile.');
+        const { assessment } = await response.json();
+        if (active && assessment) {
+          setProfile(assessment.profile);
+          setResults(assessment.results);
+          setNotice('Your saved profile and career matches were restored.');
+        }
+      } catch (failure) {
+        if (active) setError(failure.message);
+      } finally {
+        if (active) setBusy('');
+      }
+    }
+    restore();
+    return () => { active = false; };
+  }, []);
+
+  React.useEffect(() => {
+    if (!user) return;
+    let active = true;
+    setPlanBusy(true);
+    fetch('/api/learning-plan').then(response => {
+      if (!response.ok) throw new Error('Could not load your learning plan.');
+      return response.json();
+    }).then(data => { if (active) setPlan(data.plan); })
+      .catch(failure => { if (active) setPlanError(failure.message); })
+      .finally(() => { if (active) setPlanBusy(false); });
+    return () => { active = false; };
+  }, [user]);
+
+  async function updatePlan(change) {
+    setPlanBusy(true);
+    setPlanError('');
+    try {
+      const data = await post('/api/learning-plan', change);
+      setPlan(data.plan);
+    } catch (failure) {
+      setPlanError(failure.message);
+    } finally {
+      setPlanBusy(false);
+    }
+  }
+
+  function chooseCareer(career) {
+    if (plan && plan.completed.length &&
+        !window.confirm('Switch careers and start a new roadmap checklist?')) return;
+    updatePlan({ action: 'choose', career });
+  }
 
   function update(event) {
+    setNotice('');
     const { name, value } = event.target;
     setProfile(previous => ({ ...previous, [name]: value }));
   }
@@ -77,6 +158,15 @@ function Explorer() {
     run('Finding your matches…', async () => {
       const data = await post('/api/recommendations', { ...profile, experience: Number(profile.experience) });
       setResults(data.results);
+      setNotice(data.saved ? 'Profile and career matches saved to your account.' : '');
+      const heading = resultsHeading.current;
+      if (heading) {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({
+          block: 'start',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+      }
     });
   }
   function field(name, label, options = {}) {
@@ -91,6 +181,7 @@ function Explorer() {
       h('div', { className: 'layout' },
         h('form', { className: 'card profile', onSubmit: submit },
           h('h2', null, 'Your profile'),
+          h('small', null, 'Finding matches while signed in saves your profile and latest results.'),
           h('label', { className: 'upload' }, 'Import a résumé', h('input', {
             type: 'file', accept: '.pdf,.txt', onChange: upload, disabled: !!busy,
           }), h('small', null, 'PDF or TXT, up to 5 MB')),
@@ -105,11 +196,19 @@ function Explorer() {
             h('button', { type: 'submit' }, 'Find career matches')),
           error && h('p', { role: 'alert', className: 'error' }, error)),
         h('section', { 'aria-label': 'Career matches' },
-          h('h2', null, 'Career matches'),
+          h('h2', { ref: resultsHeading, tabIndex: -1, className: 'results-heading' }, 'Career matches'),
+          planError && h('p', { role: 'alert', className: 'error' }, planError),
+          user && plan && h(LearningPlan, {
+            plan, busy: planBusy,
+            onCheck: (topic, done) => updatePlan({ action: 'check', career: plan.career, topic, done }),
+          }),
           results === null
             ? h('div', { className: 'card empty' }, 'Add your skills or import a résumé to see your ranked matches here.')
             : results.length
-              ? results.map(match => h(Career, { key: match.career_name, match }))
+              ? results.map(match => h(Career, {
+                  key: match.career_name, match, onChoose: user ? chooseCareer : null,
+                  selected: plan?.career === match.career_name, disabled: planBusy || !!busy,
+                }))
               : h('p', null, 'No careers were found.')))));
 }
 
@@ -200,7 +299,7 @@ function App() {
           ? h(React.Fragment, null, h('span', null, user.name), h('button', { type: 'button', className: 'nav-button', onClick: logout, disabled: signingOut }, 'Log out'))
           : h(React.Fragment, null, h('a', { href: '/login' }, 'Log in'), h('a', { href: '/signup' }, 'Sign up')))),
     sessionError && h('p', { role: 'alert', className: 'session-error' }, sessionError),
-    path === '/explore' ? h(Explorer)
+    path === '/explore' ? h(Explorer, { user })
       : path === '/login' || path === '/signup'
         ? h(AccountForm, { signup: path === '/signup', onSuccess: () => window.location.assign('/explore') })
         : h(Home, { user }));

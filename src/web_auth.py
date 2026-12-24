@@ -1,4 +1,5 @@
 """Authentication for local web accounts, separate from desktop accounts."""
+import json
 import os
 import re
 import secrets
@@ -8,6 +9,23 @@ from pathlib import Path
 
 from flask import jsonify, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
+
+
+def load_assessment(connect, email):
+    with closing(connect()) as connection:
+        row = connection.execute(
+            "SELECT snapshot FROM assessments WHERE email = ?", (email,)
+        ).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def save_assessment(connect, email, assessment):
+    with closing(connect()) as connection, connection:
+        connection.execute(
+            "INSERT INTO assessments (email, snapshot) VALUES (?, ?) "
+            "ON CONFLICT(email) DO UPDATE SET snapshot = excluded.snapshot",
+            (email, json.dumps(assessment)),
+        )
 
 
 def register_auth(app):
@@ -28,7 +46,79 @@ def register_auth(app):
             "CREATE TABLE IF NOT EXISTS accounts "
             "(email TEXT PRIMARY KEY, name TEXT NOT NULL, password_hash TEXT NOT NULL)"
         )
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS assessments "
+            "(email TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"
+        )
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS learning_plans "
+            "(email TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"
+        )
         return connection
+
+    @app.get("/api/assessment")
+    def current_assessment():
+        user = session.get("user")
+        assessment = load_assessment(connect, user["email"]) if user else None
+        return jsonify(assessment=assessment), 200, {"Cache-Control": "no-store"}
+
+    @app.get("/api/learning-plan")
+    @app.post("/api/learning-plan")
+    def learning_plan():
+        user = session.get("user")
+        if not user:
+            return jsonify(error="Sign in to track your roadmap."), 401
+        email = user["email"]
+        with closing(connect()) as connection, connection:
+            if request.method == "POST":
+                connection.execute("BEGIN IMMEDIATE")
+            row = connection.execute(
+                "SELECT snapshot FROM learning_plans WHERE email = ?", (email,)
+            ).fetchone()
+            plan = json.loads(row[0]) if row else None
+            if request.method == "GET":
+                return jsonify(plan=plan), 200, {"Cache-Control": "no-store"}
+
+            data = request.get_json(silent=True)
+            if not isinstance(data, dict):
+                return jsonify(error="Send a valid roadmap update."), 400
+            if data.get("action") == "choose":
+                assessment_row = connection.execute(
+                    "SELECT snapshot FROM assessments WHERE email = ?", (email,)
+                ).fetchone()
+                assessment = json.loads(assessment_row[0]) if assessment_row else {}
+                career = next(
+                    (item for item in assessment.get("results", [])
+                     if item["career_name"] == data.get("career")),
+                    None,
+                )
+                if career is None:
+                    return jsonify(error="Choose a career from your saved matches."), 400
+                if plan is None or plan["career"] != career["career_name"]:
+                    plan = {
+                        "career": career["career_name"],
+                        "stages": career["roadmap"],
+                        "completed": [],
+                    }
+            elif data.get("action") == "check":
+                topic = data.get("topic")
+                valid = plan and data.get("career") == plan["career"] and any(
+                    topic == [stage["stage_order"], item]
+                    for stage in plan["stages"] for item in stage["topics"]
+                )
+                if not valid or type(data.get("done")) is not bool:
+                    return jsonify(error="Refresh the page and choose a topic in your current roadmap."), 400
+                completed = [item for item in plan["completed"] if item != topic]
+                plan["completed"] = completed + ([topic] if data["done"] else [])
+            else:
+                return jsonify(error="Choose a career or update a topic."), 400
+
+            connection.execute(
+                "INSERT INTO learning_plans VALUES (?, ?) "
+                "ON CONFLICT(email) DO UPDATE SET snapshot = excluded.snapshot",
+                (email, json.dumps(plan)),
+            )
+        return jsonify(plan=plan), 200, {"Cache-Control": "no-store"}
 
     @app.get("/api/session")
     def current_session():
@@ -79,3 +169,5 @@ def register_auth(app):
             return jsonify(error="Send a JSON request."), 400
         session.clear()
         return jsonify(user=None)
+
+    return connect

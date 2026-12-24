@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, session
 
 from src.config import Config
 from src.models import Career, User
@@ -10,13 +10,13 @@ from src.recommendation import RecommendationEngine
 from src.resume_parser import ResumeParseError, ResumeParser
 from src.roadmap import RoadmapGenerator
 from src.utils import read_csv_rows, split_pipe_list
-from src.web_auth import register_auth
+from src.web_auth import register_auth, save_assessment
 
 WEB = Path(__file__).resolve().parent / "web"
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 Config.ensure_directories()
-register_auth(app)
+connect_web_accounts = register_auth(app)
 
 
 @app.get("/")
@@ -108,7 +108,7 @@ def recommend():
         career_goal=data.get("career_goal", "").strip(),
     )
     roadmap = RoadmapGenerator()
-    return jsonify(results=[
+    results = [
         {
             **result.to_dict(),
             "description": result.career.description,
@@ -116,7 +116,15 @@ def recommend():
             "resources": roadmap.get_resources_for_missing_skills(result.missing_skills),
         }
         for result in RecommendationEngine().recommend(user, load_careers())
-    ])
+    ]
+    account = session.get("user")
+    if account:
+        profile = {field: data.get(field, "").strip() for field in fields}
+        profile["experience"] = experience
+        save_assessment(connect_web_accounts, account["email"], {
+            "profile": profile, "results": results,
+        })
+    return jsonify(results=results, saved=bool(account)), 200, {"Cache-Control": "no-store"}
 
 
 if __name__ == "__main__":

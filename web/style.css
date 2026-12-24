@@ -115,3 +115,17 @@ button:disabled { opacity: .65; cursor: wait; }
   .layout { grid-template-columns: 1fr; }
   .hero::before { opacity: .45; }
 }
+
+.results-heading { scroll-margin-top: 1.25rem; }
+@media (min-width: 1000px) and (min-height: 820px) {
+  .profile { position: sticky; top: 1.25rem; }
+}
+
+.learning-plan { margin-bottom: 1rem; border-top: 3px solid #8fae61; }
+.learning-plan progress { width: 100%; accent-color: var(--forest); }
+.learning-plan fieldset section { margin-top: .75rem; }
+.learning-plan h3 { font-size: 1rem; }
+.learning-plan label { display: flex; align-items: center; gap: .55rem; margin: .35rem 0; font-weight: 500; }
+.learning-plan input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--forest); }
+.choose-career { margin-top: .65rem; font-size: .9rem; }
+.choose-career:disabled { cursor: default; }

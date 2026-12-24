@@ -111,3 +111,7 @@ a separate SQLite database under the ignored instance directory. Passwords
 are stored as scrypt hashes. Sessions end on server restart unless a stable
 CAREER_COMPASS_SECRET_KEY is configured. Set CAREER_COMPASS_HTTPS=1 when
 serving behind HTTPS to require secure session cookies.
+
+Signed-in users can choose a target career from their saved matches and
+track roadmap topics. Progress is stored with their account and survives
+reloading or rerunning an assessment. Switching targets starts a new checklist.
