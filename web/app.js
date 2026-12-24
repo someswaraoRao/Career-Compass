@@ -17,7 +17,7 @@ function Career({ match }) {
   const tags = (label, skills) => h('div', { className: 'skills' },
     h('strong', null, label),
     skills.length ? skills.map(skill => h('span', { key: skill }, skill)) : h('span', null, 'None'));
-  return h('article', { className: 'card' },
+  return h('article', { className: 'card result-card' },
     h('div', { className: 'result-title' },
       h('div', null, h('small', null, match.category), h('h3', null, match.career_name)),
       h('span', { className: 'score' }, match.compatibility + '% match')),
@@ -194,8 +194,8 @@ function App() {
     h('header', { className: 'site-header' },
       h('a', { className: 'brand', href: '/' }, h('span', { 'aria-hidden': true }, '✦'), 'Career Compass'),
       h('nav', { 'aria-label': 'Main navigation' },
-        h('a', { href: '/' }, 'Home'),
-        h('a', { href: '/explore' }, 'Explore'),
+        h('a', { href: '/', 'aria-current': path === '/' ? 'page' : undefined }, 'Home'),
+        h('a', { href: '/explore', 'aria-current': path === '/explore' ? 'page' : undefined }, 'Explore'),
         user
           ? h(React.Fragment, null, h('span', null, user.name), h('button', { type: 'button', className: 'nav-button', onClick: logout, disabled: signingOut }, 'Log out'))
           : h(React.Fragment, null, h('a', { href: '/login' }, 'Log in'), h('a', { href: '/signup' }, 'Sign up')))),
