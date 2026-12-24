@@ -22,3 +22,6 @@ resumes/*
 .DS_Store
 .vscode/
 .idea/
+
+web/node_modules/
+instance/

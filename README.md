@@ -90,3 +90,24 @@ python -m unittest test_config.py test_models.py test_resume.py -v
   dependency.
 - The recommendation engine's weights (skills/interests/education/
   experience/career goal) live in `config.py` under `Config.WEIGHTS`.
+
+## React web interface
+
+Install dependencies from the repository root:
+
+    python -m pip install -r requirements.txt
+    npm ci --prefix web
+
+Run `python web_app.py` and open http://127.0.0.1:5050.
+Try `sample/sample_resume.txt`, review the imported profile, then select
+**Find career matches**. Expand a match to see its roadmap and resources.
+
+The local web app runs in guest mode and reads the existing career CSV.
+It uses the same Python parser, recommendation engine and roadmap generator
+as the desktop app. Desktop accounts and reports are separate from this web flow.
+
+The home page links to career exploration, signup and login. Web accounts use
+a separate SQLite database under the ignored instance directory. Passwords
+are stored as scrypt hashes. Sessions end on server restart unless a stable
+CAREER_COMPASS_SECRET_KEY is configured. Set CAREER_COMPASS_HTTPS=1 when
+serving behind HTTPS to require secure session cookies.

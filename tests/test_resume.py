@@ -5,7 +5,7 @@ import unittest
 
 from src.resume_parser import ResumeParser, ResumeParseError
 
-SAMPLE_RESUME_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_resume.txt")
+SAMPLE_RESUME_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sample", "sample_resume.txt")
 
 
 class TestResumeParser(unittest.TestCase):
